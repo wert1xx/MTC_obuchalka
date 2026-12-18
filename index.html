@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTC: обучалка для новичков</title>
+<meta name="claude:search" content="Обучающий сайт для новичков по Roblox-игре Multicrew Tank Combat (MTC). Объясняет роли экипажа танка, управление на ПК, первые шаги и советы для боя. Похож на полевое руководство танкиста, есть интерактивная схема экипажа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4dcc3;--panel:#d6cdb0;--ink:#23261c;--mute:#5b5d48;--line:#8b8a68;--acc:#8a5a00;--hi:#3d4a2a;--hi-ink:#f0ead2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f1a;--panel:#242a22;--ink:#e8e4d0;--mute:#a4a78c;--line:#4b5440;--acc:#e3b423;--hi:#e3b423;--hi-ink:#1b1f1a}}
+:root[data-theme="dark"]{--bg:#1b1f1a;--panel:#242a22;--ink:#e8e4d0;--mute:#a4a78c;--line:#4b5440;--acc:#e3b423;--hi:#e3b423;--hi-ink:#1b1f1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PT Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Russo One","Arial Black",sans-serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1040px;margin:0 auto;padding:24px 20px 80px}
+nav{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start;border-left:3px solid var(--line);padding-left:14px}
+nav b{font-family:"Russo One",sans-serif;font-weight:400;display:block;margin-bottom:10px;color:var(--acc)}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:5px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc);outline:none;text-decoration:underline}
+main{max-width:680px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{color:var(--mute);margin:12px 0 22px}
+.crew{background:var(--panel);border:2px solid var(--line);padding:14px}
+.crew svg{width:100%;height:auto;display:block}
+.seat{cursor:pointer}
+.seat circle{fill:var(--bg);stroke:var(--line);stroke-width:3}
+.seat text{font:700 15px "PT Sans",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.seat:hover circle,.seat:focus circle,.seat.on circle{fill:var(--hi);stroke:var(--hi)}
+.seat.on text,.seat:hover text{fill:var(--hi-ink)}
+.seat:focus{outline:none}
+.hull{fill:var(--line);opacity:.55}
+#roleBox{margin-top:12px;min-height:5.2em}
+#roleBox b{font-family:"Russo One",sans-serif;font-weight:400;color:var(--acc)}
+section{margin-top:56px}
+h2{font-size:28px;margin-bottom:14px;border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:0 0 12px}
+ol,ul{padding-left:22px;margin:0 0 12px}li{margin-bottom:6px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px;margin-bottom:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:700}
+kbd{font:700 14px "PT Sans",sans-serif;background:var(--panel);border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;border-radius:3px;white-space:nowrap}
+details{border:2px solid var(--line);background:var(--panel);margin-bottom:10px}summary{cursor:pointer;padding:10px 14px;font-family:"Russo One",sans-serif;font-size:18px}summary:focus-visible{outline:2px solid var(--acc)}details[open] summary{color:var(--acc)}details ol{padding:4px 14px 6px 36px}.note{background:var(--panel);border-left:4px solid var(--acc);padding:10px 14px;margin:14px 0;color:var(--mute)}
+@media (max-width:780px){.wrap{grid-template-columns:1fr;gap:20px}nav{position:static;display:flex;flex-wrap:wrap;gap:4px 16px;border-left:0;padding:0}nav b{width:100%;margin:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Разделы"><b>MTC · гайд</b>
+<a href="#start">С чего начать</a><a href="#roles">Роли экипажа</a><a href="#fight">Первый бой</a><a href="#controls">Управление</a><a href="#tips">Советы для боя</a><a href="#more">Где узнать больше</a></nav>
+<main>
+<header class="hero" id="top">
+<h1>Multicrew Tank Combat для новичков</h1>
+<p>Один танк, несколько игроков, у каждого своя работа. Нажми на место в схеме, чтобы узнать, что делает этот член экипажа.</p>
+<div class="crew">
+<svg viewBox="0 0 520 250" role="group" aria-label="Схема экипажа танка">
+<rect class="hull" x="40" y="70" width="440" height="110" rx="10"/>
+<rect class="hull" x="270" y="105" width="230" height="22" rx="4"/>
+<g class="seat" data-r="driver" tabindex="0" role="button"><circle cx="105" cy="125" r="38"/><text x="105" y="130">Водитель</text></g>
+<g class="seat" data-r="commander" tabindex="0" role="button"><circle cx="205" cy="80" r="38"/><text x="205" y="85">Командир</text></g>
+<g class="seat" data-r="gunner" tabindex="0" role="button"><circle cx="205" cy="172" r="38"/><text x="205" y="177">Наводчик</text></g>
+<g class="seat" data-r="loader" tabindex="0" role="button"><circle cx="315" cy="125" r="38"/><text x="315" y="130">Заряжающий</text></g>
+</svg>
+<div id="roleBox" aria-live="polite"><b>Выбери роль</b><br>Танк работает лучше всего, когда места заняты разными игроками.</div>
+</div>
+</header>
+
+<section id="start">
+<h2>С чего начать</h2>
+<p>MTC — командная игра про бронетехнику на Roblox: ты выбираешь танк, собираешь экипаж и воюешь на картах разных эпох. В одиночку далеко не уедешь, поэтому первое дело — найти команду.</p>
+<ol>
+<li>Зайди на сервер и выбери фракцию и танк.</li>
+<li>Займи свободное место в танке или позови друзей на остальные.</li>
+<li>Договорись в голосовом или текстовом чате, кто что делает.</li>
+<li>Выедь на позицию и сначала просто смотри, как работает команда.</li>
+</ol>
+<div class="note">Названия фракций, танков и режимов меняются с обновлениями. Актуальный список смотри в самой игре и в Discord сообщества.</div>
+</section>
+
+<section id="roles">
+<h2>Роли экипажа</h2>
+<h3>Водитель</h3><p>Ведёт танк и выбирает позицию. От него зависит, будет ли корпус стоять под нужным углом к врагу. Передачи переключаются клавишами <kbd>Q</kbd> и <kbd>E</kbd>.</p>
+<h3>Наводчик</h3><p>Крутит башню и стреляет. Если в турели путаешься в переключателях, их можно нажимать мышкой.</p>
+<h3>Заряжающий</h3><p>Подаёт снаряды, и с ним орудие перезаряжается быстрее. Без заряжающего танк стреляет заметно реже.</p>
+<h3>Командир</h3><p>Видит поле боя шире остальных, находит цели и говорит экипажу, куда ехать и по кому стрелять. Хороший командир решает исход боя.</p>
+</section>
+
+<section id="fight">
+<h2>Первый бой по ролям</h2>
+<p>Открой свою роль и пройди шаги по порядку.</p>
+<details open><summary>Водитель</summary><ol>
+<li>Сядь на место водителя и посмотри, как переключаются передачи (<kbd>Q</kbd> и <kbd>E</kbd>).</li>
+<li>Спроси командира, куда ехать, и двигайся плавно, без резких рывков.</li>
+<li>Выбирай позиции с укрытием: корпус прячь, башню оставляй для стрельбы.</li>
+<li>Перед выстрелом останавливайся, чтобы наводчику было проще попасть.</li>
+<li>Если по вам ведут огонь, отъезжай в укрытие и сообщи экипажу.</li>
+</ol></details>
+<details><summary>Наводчик</summary><ol>
+<li>Осмотри турель и найди переключатели. Если запутался, нажимай их мышкой.</li>
+<li>Слушай командира и наводись на названную цель.</li>
+<li>Скажи «готов» и стреляй, когда водитель остановил танк.</li>
+<li>Проверь попадание и доложи экипажу, нужен ли второй выстрел.</li>
+<li>Не жди идеальной наводки слишком долго: враг тоже двигается.</li>
+</ol></details>
+<details><summary>Заряжающий</summary><ol>
+<li>Узнай, какими снарядами заряжен танк и какие есть в запасе.</li>
+<li>После каждого выстрела сразу заряжай следующий снаряд.</li>
+<li>Говори вслух, когда орудие готово.</li>
+<li>Если командир просит другой тип снаряда, меняй его до выстрела.</li>
+<li>Во время передышки проверь запасы и бинты.</li>
+</ol></details>
+<details><summary>Командир</summary><ol>
+<li>Перед боем договорись с экипажем, как вы будете называть цели и направления.</li>
+<li>Смотри на карту и миникарту (<kbd>M</kbd>), найди, откуда идёт враг.</li>
+<li>Ставь пинги колёсиком мыши, чтобы команда видела цель.</li>
+<li>Давай короткие команды: куда ехать, по кому стрелять, когда отходить.</li>
+<li>Если пора отступать, прикрой танк дымом (<kbd>G</kbd>) и веди экипаж в укрытие.</li>
+</ol></details>
+<div class="note">Это общий порядок действий для новичка, а не официальный гайд игры. Конкретные кнопки в турели и механики могут отличаться по танкам.</div>
+</section>
+
+<section id="controls">
+<h2>Управление на ПК</h2>
+<p>Раскладка зависит от того, где ты сидишь: пешком, за рулём или в турели. Если сменил место, кнопки тоже меняются. Командир может получить дополнительные кнопки управления машиной.</p>
+<h3>Пехота</h3>
+<div class="tblwrap"><table>
+<tr><th>Действие</th><th>Клавиша</th></tr>
+<tr><td>Движение</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+<tr><td>Бег</td><td><kbd>Right Shift</kbd></td></tr>
+<tr><td>Присесть / лечь</td><td><kbd>C</kbd></td></tr>
+<tr><td>Встать</td><td><kbd>X</kbd></td></tr>
+<tr><td>Пристрелка вниз / вверх</td><td><kbd>[</kbd> / <kbd>]</kbd></td></tr>
+</table></div>
+<h3>Вождение (вся техника)</h3>
+<p>У некоторых машин есть автоматическая коробка, её включают мышкой.</p>
+<div class="tblwrap"><table>
+<tr><th>Действие</th><th>Клавиша</th></tr>
+<tr><td>Газ / задний ход</td><td><kbd>W</kbd></td></tr>
+<tr><td>Тормоз</td><td><kbd>S</kbd></td></tr>
+<tr><td>Руль влево / вправо</td><td><kbd>A</kbd> / <kbd>D</kbd></td></tr>
+<tr><td>Передача вниз / вверх</td><td><kbd>Q</kbd> / <kbd>E</kbd></td></tr>
+</table></div>
+<h3>Турель танка (наводчик)</h3>
+<p>Многие переключатели в турели можно нажимать мышкой.</p>
+<div class="tblwrap"><table>
+<tr><th>Действие</th><th>Клавиша</th></tr>
+<tr><td>Прицел</td><td>правая кнопка мыши</td></tr>
+<tr><td>Зум</td><td>колёсико</td></tr>
+<tr><td>Выстрел</td><td><kbd>F</kbd></td></tr>
+<tr><td>Движение башни</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+<tr><td>Дымовые гранаты</td><td><kbd>G</kbd></td></tr>
+<tr><td>Стабилизатор</td><td><kbd>Z</kbd></td></tr>
+<tr><td>Смена оружия</td><td><kbd>C</kbd></td></tr>
+<tr><td>Дальномер</td><td><kbd>V</kbd></td></tr>
+<tr><td>Дальность</td><td><kbd>Alt</kbd> + колёсико</td></tr>
+<tr><td>Тепловизор</td><td><kbd>K</kbd></td></tr>
+<tr><td>Захват цели для ракеты «выстрелил и забыл»</td><td><kbd>V</kbd></td></tr>
+<tr><td>Управление ракетой MACLOS</td><td>стрелки</td></tr>
+<tr><td>House aim (так называется в игре)</td><td><kbd>H</kbd></td></tr>
+</table></div>
+<h3>Турель воздушной техники (режим джойстика)</h3>
+<div class="tblwrap"><table>
+<tr><th>Действие</th><th>Клавиша</th></tr>
+<tr><td>Переключатель прицеливания</td><td>левая кнопка мыши</td></tr>
+<tr><td>Удержание прицела</td><td>правая кнопка мыши</td></tr>
+<tr><td>Упреждение</td><td><kbd>B</kbd></td></tr>
+<tr><td>Захват системой FCS</td><td><kbd>N</kbd></td></tr>
+<tr><td>Чувствительность</td><td><kbd>Shift</kbd> + стрелки влево / вправо</td></tr>
+</table></div>
+<h3>Общее</h3>
+<div class="tblwrap"><table>
+<tr><th>Действие</th><th>Клавиша</th></tr>
+<tr><td>Увеличить миникарту</td><td><kbd>M</kbd></td></tr>
+<tr><td>Таблица игроков</td><td><kbd>Tab</kbd></td></tr>
+<tr><td>Пинг (метка)</td><td>клик колёсиком мыши</td></tr>
+<tr><td>Тактический пинг</td><td>удерживать колёсико</td></tr>
+<tr><td>Подняться (дрон)</td><td><kbd>Shift</kbd></td></tr>
+</table></div>
+<h3>Виды техники</h3>
+<p>В гайдах раскладка описана не для каждой модели отдельно, а по типам: пехота, наземная техника (водитель и турель), воздушная техника с турелью в режиме джойстика и дрон. Список всех танков с индивидуальными кнопками я нашёл не во всех источниках, поэтому выдумывать его не стал.</p>
+<h3>Консоль</h3>
+<p>Управление на консоли пока сильно урезано и не рекомендуется новичкам: левый стик — движение, правый — осмотр, <kbd>A</kbd>/<kbd>X</kbd> — прыжок, <kbd>L1</kbd>/<kbd>R1</kbd> — смена оружия, <kbd>L2</kbd>/<kbd>R2</kbd> — прицел и огонь.</p>
+<div class="note">Раскладка собрана из открытых гайдов и может устареть после обновлений. Если клавиша не сработала, проверь настройки управления в игре.</div>
+</section>
+
+<section id="tips">
+<h2>Советы для боя</h2>
+<ul>
+<li><b>Говорите.</b> Командир называет цель, наводчик подтверждает, заряжающий сообщает, что готов.</li>
+<li><b>Не стой на открытом месте.</b> Выезжай из укрытия, стреляй и возвращайся.</li>
+<li><b>Смотри на миникарту</b> и ставь пинги, чтобы команда видела врага.</li>
+<li><b>Дым</b> (<kbd>G</kbd>) помогает прикрыть ремонт или отступление.</li>
+<li><b>Бинты</b> нужны, чтобы поднять упавших членов экипажа прямо в танке.</li>
+<li><b>Не лезь вперёд один.</b> Танк без поддержки быстро теряет экипаж.</li>
+</ul>
+</section>
+
+<section id="more">
+<h2>Где узнать больше</h2>
+<p>У игры есть официальный Discord с каналами для советов, багов и поиска команды. Ссылку ищи на странице игры в Roblox. Там же обсуждают обновления, поэтому это лучший способ быть в курсе новых танков и карт.</p>
+<p>Если заметил в гайде ошибку или хочешь добавить раздел про конкретный танк или карту, напиши, и сайт можно дополнить.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){
+var info={
+driver:["Водитель","Ведёт танк, держит скорость и угол корпуса. Хороший водитель прячет команду за укрытием."],
+commander:["Командир","Следит за обстановкой, ставит цели и руководит экипажем."],
+gunner:["Наводчик","Наводит башню и стреляет. Точность и спокойствие важнее скорости."],
+loader:["Заряжающий","Заряжает орудие. С ним перезарядка заметно быстрее."]};
+var box=document.getElementById("roleBox"),seats=document.querySelectorAll(".seat");
+function pick(s){seats.forEach(function(x){x.classList.remove("on")});s.classList.add("on");var d=info[s.dataset.r];box.innerHTML="";var b=document.createElement("b");b.textContent=d[0];box.appendChild(b);box.appendChild(document.createElement("br"));box.appendChild(document.createTextNode(d[1]))}
+seats.forEach(function(s){s.addEventListener("click",function(){pick(s)});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(s)}})});
+})();
+</script>
+</body>
+</html>
